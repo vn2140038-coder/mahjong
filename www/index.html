@@ -1,1 +1,217 @@
-
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f3b2e">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mạt chược"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Mạt chược Hồng Kông – Vừa học vừa chơi</title>
+<style>
+:root{--bg:#0f3b2e;--panel:#0b2a21;--fg:#eef3e8;--mut:#9fbfae;--acc:#e8b84a}
+@media (prefers-color-scheme: dark){:root{--bg:#0f3b2e;--panel:#0b2a21;--fg:#eef3e8;--mut:#9fbfae}}
+:root:not([data-theme="light"]){--bg:#0f3b2e}
+:root[data-theme="dark"]{--bg:#0f3b2e;--panel:#0b2a21;--fg:#eef3e8}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top,0px) 8px env(safe-area-inset-bottom,0px);min-height:100%}
+.bar{display:flex;gap:6px;align-items:center;padding:8px 0}
+.bar h1{font-size:15px;margin:0;flex:1}
+button{background:var(--acc);color:#2a1d00;border:0;border-radius:8px;padding:9px 12px;font:600 13px system-ui;touch-action:manipulation}
+button.g{background:#1d5a46;color:var(--fg)}
+#opps{display:flex;gap:6px}
+.o{flex:1;background:var(--panel);border-radius:8px;padding:6px;font-size:12px;min-height:60px;color:var(--mut)}
+.o.on{outline:2px solid var(--acc)}.o b{color:var(--fg)}
+#pool{background:var(--panel);border-radius:8px;margin:6px 0;padding:6px;display:flex;flex-wrap:wrap;gap:2px;min-height:120px;max-height:34vh;overflow:auto;align-content:flex-start}
+.pp{border-radius:4px;border:2px solid transparent}.p0{border-color:#e8b84a}.p1{border-color:#4aa3e8}.p2{border-color:#d86a6a}.p3{border-color:#8ad86a}
+.pp.last{outline:2px solid #fff}
+#tip{background:#14493a;border-radius:8px;padding:8px 10px;min-height:56px}
+#acts{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;min-height:4px}
+#mm,.mg{display:flex;gap:6px}.mg{gap:1px;margin:2px 4px 0 0;display:inline-flex}
+#hand{display:flex;margin:6px 0 10px;padding-top:10px}
+.hb{margin-right:2px;transition:transform .1s}.hb.nw{margin-left:8px}
+.hb.sel{transform:translateY(-10px)}.hb.hint .t{outline:3px solid #4ad8a0}
+.t{display:inline-block;background:#f4efe0;border-radius:4px;border-bottom:3px solid #6fae8c;padding:1px;width:var(--w,calc((100vw - 16px)/14 - 2px));height:calc(var(--w,calc((100vw - 16px)/14 - 2px))*1.45);font-weight:700;line-height:1.05}
+.t b{font-size:calc(var(--w,calc((100vw - 16px)/14 - 2px))*.62)}.t i{font-style:normal;font-size:calc(var(--w,calc((100vw - 16px)/14 - 2px))*.36)}
+.t svg{width:100%;height:100%;display:block}svg text{font-family:'Noto Serif CJK TC','Noto Serif CJK SC','Songti SC','PingFang SC',serif;font-weight:900;text-anchor:middle}
+:root{--u:calc((100vw - 16px)/100)}
+#opps,#pool{display:none}
+.t{background:linear-gradient(160deg,#fffdf6,#ece2c8);box-shadow:0 2px 3px #0009,inset 0 1px 0 #fff;border-bottom-color:#2f9a73}
+#tbl{position:relative;width:100%;height:calc(var(--u)*100);border-radius:16px;background:radial-gradient(circle at 50% 50%,#1f7455,#0b3024 85%);box-shadow:inset 0 0 0 4px #6b4520,inset 0 0 40px #000b;overflow:hidden}
+.bh,.bv,.dz,#ctr{position:absolute}
+.bh{top:calc(var(--u)*1.2);left:50%;transform:translateX(-50%);text-align:center}
+.bv{top:50%;transform:translateY(-50%);text-align:center}
+#b3{left:calc(var(--u)*1.2)}#b1{right:calc(var(--u)*1.2)}
+.lb{display:block;font-size:10px;color:var(--mut);white-space:nowrap;margin-bottom:2px}.lb.on{color:var(--acc);font-weight:700}
+.bk{display:flex;gap:calc(var(--u)*.4)}.bv .bk{flex-direction:column}
+.bk i,.bki{display:block;width:calc(var(--u)*5);height:calc(var(--u)*6.8);border-radius:3px;background:linear-gradient(#3fae83,#1f7a58);border-bottom:3px solid #0f4a35;box-shadow:0 1px 2px #0008}
+.bv .bk i{width:calc(var(--u)*6.8);height:calc(var(--u)*5);border-bottom:0;border-right:3px solid #0f4a35}
+.dz{display:flex;flex-wrap:wrap;width:calc(var(--u)*29);height:calc(var(--u)*20);gap:calc(var(--u)*.3);padding:2px;border-radius:6px;align-content:flex-start}
+.dz.on{background:#ffffff14}
+#dz2{top:calc(var(--u)*10);left:calc(50% - var(--u)*14.5)}#dz0{bottom:calc(var(--u)*10);left:calc(50% - var(--u)*14.5)}
+#dz3{left:calc(var(--u)*9);top:calc(50% - var(--u)*10)}#dz1{right:calc(var(--u)*9);top:calc(50% - var(--u)*10)}
+#ctr{left:calc(50% - var(--u)*14);top:calc(50% - var(--u)*14);width:calc(var(--u)*28);height:calc(var(--u)*28);color:var(--acc);font-weight:700;font-size:calc(var(--u)*6)}
+.wc{font-size:calc(var(--u)*7);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.ws{position:absolute;display:block;border-radius:2px;background:linear-gradient(145deg,#74dcb0,#2d9670);box-shadow:inset 0 0 0 1px #0b3a2a99,0 2px 0 #12503b,0 3px 3px #000a}.ws.one{filter:brightness(.88);box-shadow:inset 0 0 0 1px #0b3a2a99,0 1px 0 #12503b,0 2px 2px #000a}
+#ctr small{font-size:9px;color:var(--mut);font-weight:400}
+.pp{display:block;border:0;border-radius:3px}.pp.last{outline:2px solid #fff}
+.c0,.c4{color:#b3261e}.c1,.c6{color:#1d4f9c}.c2,.c5{color:#1a7a3a}.c6{box-shadow:inset 0 0 0 2px #1d4f9c}
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+#ov .box{background:#10281f;border-radius:14px;padding:16px;max-width:460px;width:100%;max-height:88vh;overflow:auto}
+#ov h2{margin:0 0 8px;font-size:17px;color:var(--acc)}#ov p{margin:6px 0}
+.nav{display:flex;gap:8px;justify-content:space-between;margin-top:12px}
+#dz3,#dz1{width:calc(var(--u)*27);height:calc(var(--u)*30);top:calc(50% - var(--u)*15)}
+#dz3{left:calc(var(--u)*8.4);flex-direction:column;flex-wrap:wrap}
+#dz1{right:calc(var(--u)*8.4);flex-direction:column-reverse;flex-wrap:wrap-reverse}
+.dz .pp.sd{--w:calc(var(--u)*4.4);position:relative;width:calc(var(--w)*1.45);height:var(--w)}
+.pp.sd .t{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(var(--r))}
+.bv{width:calc(var(--u)*6.8)}
+#b3 .lb{margin-right:-70px;text-align:left}#b1 .lb{margin-left:-70px;text-align:right}
+#tip{height:196px;overflow:auto}#tip:empty{background:none}
+.cb{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:12.5px;line-height:1.35}.cb .tl{display:flex;gap:2px;flex:none}.ti.dim{opacity:.3}
+#ld{position:fixed;inset:0;z-index:20;background:radial-gradient(circle at 50% 40%,#1f7455,#08241b 80%);display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));transition:opacity .45s}#ld.out{opacity:0;pointer-events:none}.ldb{text-align:center;width:100%;max-width:360px}.ldb h2{margin:0;color:var(--acc);font-size:20px}.lt{display:flex;justify-content:center;gap:8px;margin:22px 0;perspective:600px}.lt .t{animation:fl 1.2s ease-in-out infinite;animation-delay:calc(var(--i)*.15s)}@keyframes fl{0%{transform:translateY(0) rotateY(0)}30%{transform:translateY(-14px) rotateY(180deg)}60%,100%{transform:translateY(0) rotateY(360deg)}}.pgb{height:6px;border-radius:3px;background:#ffffff22;overflow:hidden}.pgb i{display:block;height:100%;background:var(--acc);width:0;animation:pgw 1.9s ease-out forwards}@keyframes pgw{to{width:100%}}.df{display:block;width:100%;text-align:left;background:#0b2a21;color:var(--fg);border:2px solid transparent;margin:8px 0;padding:10px 12px;border-radius:10px;font-size:15px}.df.on{border-color:var(--acc);background:#14493a}.df small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:2px}
+.bt{border-top:1px solid #ffffff22;padding:6px 0}.mu{color:var(--mut);font-size:12.5px}.tabs{display:flex;gap:4px;margin-bottom:8px}.tabs button{flex:1;padding:6px 0;font-size:15px}#ov .cb .tl{align-items:center}
+</style></head><body>
+<div class="bar"><h1>🀄 Mạt chược Hồng Kông</h1><button class="g" onclick="book(0)" aria-label="Sách hướng dẫn">📖 Sách</button><button class="g" onclick="showLd(false)">Ván mới</button></div>
+<div id="tbl"><div id="b2" class="bh"></div><div id="b3" class="bv"></div><div id="b1" class="bv"></div><div id="dz2" class="dz"></div><div id="dz3" class="dz"></div><div id="dz1" class="dz"></div><div id="dz0" class="dz"></div><div id="ctr"></div></div>
+<div id="opps"></div>
+<div id="pool"></div>
+<div id="tip"></div>
+<div id="acts"></div>
+<div id="mm"></div>
+<div id="hand"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span id="wall" style="color:var(--mut);font-size:12px"></span><button onclick="hint()">💡 Gợi ý</button></div>
+<div id="ov"><div class="box" id="ovb"></div></div>
+<div id="ld"><div class="ldb"><div id="l1"><h2>🀄 Mạt chược Hồng Kông</h2><div class="lt" id="lt"></div><div class="mu" style="margin-bottom:8px">Đang xếp bài…</div><div class="pgb"><i></i></div></div><div id="l2" style="display:none"></div></div></div>
+<script>
+const $=id=>document.getElementById(id);
+const NAMES=['Bạn','Bot Nam','Bot Tây','Bot Bắc'],WN=['Đông','Nam','Tây','Bắc'];
+let wall,hands,melds,flw,pool,turn,phase,drawn,sel,hintIdx,lastD,claim,over;
+const counts=a=>{const c=Array(34).fill(0);a.forEach(t=>c[t]++);return c};
+function nm(t){if(t>=34)return['Mai','Lan','Cúc','Trúc','Xuân','Hạ','Thu','Đông'][t-34];if(t<27)return(t%9+1)+' '+['Vạn','Tròn','Sách'][t/9|0];return t<31?'Gió '+WN[t-27]:['Trung','Phát','Bạch'][t-31]}
+const CR='#b3261e',CG='#1a7a3a',CB='#1d4f9c';
+const DP={2:[[20,15],[20,41]],3:[[10,11],[20,28],[30,45]],4:[[11,15],[29,15],[11,41],[29,41]],5:[[11,15],[29,15],[20,28],[11,41],[29,41]],6:[[12,11],[28,11],[12,28],[28,28],[12,45],[28,45]],7:[[10,9],[20,15],[30,21],[12,34],[28,34],[12,47],[28,47]],8:[[12,8],[28,8],[12,21],[28,21],[12,35],[28,35],[12,48],[28,48]],9:[[10,11],[20,11],[30,11],[10,28],[20,28],[30,28],[10,45],[20,45],[30,45]]};
+const BP={2:[[20,16,16],[20,40,16]],3:[[20,15,14],[12,41,14],[28,41,14]],4:[[12,16,16],[28,16,16],[12,41,16],[28,41,16]],5:[[11,14,14],[29,14,14],[20,28,14],[11,42,14],[29,42,14]],6:[[10,16,18],[20,16,18],[30,16,18],[10,40,18],[20,40,18],[30,40,18]],7:[[20,10,12],[10,30,14],[20,30,14],[30,30,14],[10,48,14],[20,48,14],[30,48,14]],8:[[13,8,12],[27,8,12],[13,22,12],[27,22,12],[13,36,12],[27,36,12],[13,50,12],[27,50,12]],9:[[10,11,14],[20,11,14],[30,11,14],[10,28,14],[20,28,14],[30,28,14],[10,45,14],[20,45,14],[30,45,14]]};
+const dot=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.62}" fill="#f4efe0"/><circle cx="${x}" cy="${y}" r="${r*.4}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r*.16}" fill="#f4efe0"/><circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#0006" stroke-width=".6"/>`;
+const stick=(x,y,h,c)=>`<rect x="${x-2.7}" y="${y-h/2}" width="5.4" height="${h}" rx="2.4" fill="${c}"/><rect x="${x-2.7}" y="${y-h/2+h*.33}" width="5.4" height="1" fill="#f4efe0" opacity=".8"/><rect x="${x-2.7}" y="${y-h/2+h*.66}" width="5.4" height="1" fill="#f4efe0" opacity=".8"/><rect x="${x-2.7}" y="${y-h/2}" width="5.4" height="${h}" rx="2.4" fill="none" stroke="#0005" stroke-width=".5"/>`;
+function face(t){
+ if(t<9)return `<text x="20" y="24" font-size="22" fill="#1b2a5a">${'一二三四五六七八九'[t]}</text><text x="20" y="50" font-size="22" fill="${CR}">萬</text>`;
+ if(t<18){const n=t-8;if(n==1)return dot(20,28,14,CG)+`<circle cx="20" cy="28" r="7" fill="none" stroke="${CR}" stroke-width="2"/>`;return DP[n].map(([x,y],i)=>dot(x,y,n>=7?4.4:5.2,[CB,CR,CG][i%3])).join('')}
+ if(t<27){const n=t-17;if(n==1)return `<ellipse cx="20" cy="33" rx="9" ry="7" fill="${CG}"/><circle cx="27" cy="22" r="5" fill="${CG}"/><path d="M31 21l6 2-6 2z" fill="${CR}"/><path d="M12 37l-8 11 12-6z" fill="${CR}"/><circle cx="28.5" cy="21" r="1" fill="#fff"/>`;return BP[n].map(([x,y,h],i)=>stick(x,y,h,(n==5&&i==2)||(n==7&&i==0)||(n==9&&i%3==1)?CR:CG)).join('')}
+ if(t<31)return `<text x="20" y="41" font-size="36" fill="#1b1b1b">${'東南西北'[t-27]}</text>`;
+ if(t<34){const k=t-31;if(k==2)return `<rect x="7" y="9" width="26" height="38" rx="3" fill="none" stroke="${CB}" stroke-width="3"/><rect x="11" y="13" width="18" height="30" rx="2" fill="none" stroke="${CB}" stroke-width="1"/>`;return `<text x="20" y="42" font-size="36" fill="${k?CG:CR}">${'中發'[k]}</text>`}
+ const k=t-34,g=k>>2,n=(k&3)+1,col=[['#d85a8a','#7a3fb0','#e8a020','#2a9a4a'],['#e87a9a','#e84a1a','#b8661a','#3a7ad8']][g][n-1];
+ return `<text x="8" y="12" font-size="9" fill="#222">${n}</text><path d="M20 44V30" stroke="${CG}" stroke-width="2"/>`+[0,72,144,216,288].map(a=>`<circle cx="${20+7*Math.sin(a*Math.PI/180)}" cy="${24-7*Math.cos(a*Math.PI/180)}" r="5" fill="${col}"/>`).join('')+`<circle cx="20" cy="24" r="3.2" fill="#f2c21a"/><text x="20" y="53" font-size="10" fill="${col}">${'梅蘭菊竹春夏秋冬'[k]}</text>`}
+function th(t,w){return `<div class="t"${w?` style="--w:${typeof w=='number'?w+'px':w}"`:''}><svg viewBox="0 0 40 56">${face(t)}</svg></div>`}
+const mh=m=>`<span class="mg">${(m.k=='pung'?[m.t,m.t,m.t]:m.t).map(t=>th(t,17)).join('')}</span>`;
+function dec(c,i,n,po){while(i<34&&!c[i])i++;if(i>=34)return n==0;if(n<=0)return false;
+ if(c[i]>=3){c[i]-=3;const r=dec(c,i,n-1,po);c[i]+=3;if(r)return true}
+ if(!po&&i<27&&i%9<7&&c[i+1]&&c[i+2]){c[i]--;c[i+1]--;c[i+2]--;const r=dec(c,i,n-1,po);c[i]++;c[i+1]++;c[i+2]++;if(r)return true}
+ return false}
+function isWin(c,k,po){for(let i=0;i<34;i++)if(c[i]>=2){c[i]-=2;const r=dec(c,0,k,po);c[i]+=2;if(r)return true}return false}
+const canWin=(p,x)=>{const c=counts(hands[p]);if(x!=null)c[x]++;return isWin(c,4-melds[p].length)};
+const nb=(c,t)=>t<27&&((t%9>0&&c[t-1])||(t%9<8&&c[t+1])||(t%9>1&&c[t-2])||(t%9<7&&c[t+2]));
+function val(c,t){let v=c[t]>=3?6:c[t]==2?4:0;if(t<27){const n=t%9;if(n>0&&c[t-1])v+=2;if(n<8&&c[t+1])v+=2;if(n>1&&c[t-2])v+=1;if(n<7&&c[t+2])v+=1}else if(c[t]==1)v-=1;return v}
+function faan(p,c,self){const all=c.slice(),it=[];
+ melds[p].forEach(m=>(m.k=='pung'?[m.t,m.t,m.t]:m.t).forEach(t=>all[t]++));
+ const su=new Set();let hon=false;all.forEach((n,t)=>{if(n){if(t<27)su.add(t/9|0);else hon=true}});
+ if(!su.size)it.push(['Tự nhất sắc (toàn chữ)',10]);else if(su.size==1)it.push(hon?['Hỗn nhất sắc (1 chất + chữ)',3]:['Thanh nhất sắc (chỉ 1 chất)',6]);
+ if(melds[p].every(m=>m.k=='pung')&&isWin(c.slice(),4-melds[p].length,true))it.push(['Đối đối hồ (toàn bộ ba)',3]);
+ [31,32,33].forEach(t=>all[t]>=3&&it.push(['Pung '+nm(t),1]));
+ if(all[27+p]>=3)it.push(['Pung gió chỗ ngồi ('+WN[p]+')',1]);
+ if(all[27]>=3)it.push(['Pung gió vòng (Đông)',1]);
+ if(self)it.push(['Tự mô (tự bốc ra bài ù)',1]);const f=flw[p];f.filter(t=>(t-34)%4==p).forEach(t=>it.push(['Hoa/Mùa trùng chỗ ngồi: '+nm(t),1]));[0,1].forEach(g=>f.filter(t=>((t-34)>>2)==g).length==4&&it.push(['Đủ 4 '+(g?'Mùa':'Hoa'),2]));return it}
+function RT(){for(const p of[1,2,3])$('b'+p).innerHTML=`<span class="lb${turn==p&&!over?' on':''}">Bot ${WN[p]}${flw[p].length?' 🌸'+flw[p].length:''}</span><div class="bk">${'<i></i>'.repeat(hands[p].length)}</div>`;
+ for(const p of[0,1,2,3]){const e=$('dz'+p);e.className='dz'+(turn==p&&!over?' on':'');e.innerHTML=pool.map((d,i)=>[d,i]).filter(([d])=>d.p==p&&!d.x).slice(-24).map(([d,i])=>{const j=(d.t*7+i*3)%7-3,l=i==lastD?' last':'';return p==1||p==3?`<span class="pp sd${l}" style="--r:${(p==3?90:-90)+j}deg">${th(d.t)}</span>`:`<span class="pp${l}" style="transform:rotate(${j}deg)">${th(d.t,'calc(var(--u)*4.4)')}</span>`}).join('')}
+ const n=Math.min(Math.ceil(wall.length/2),48),A=2.0,B=2.8,O=.6;let h=`<div class="wc">${wall.length}<small>quân còn</small></div>`;
+ for(let k=0;k<n;k++){const sd=k/12|0,i=k%12;let x,y,w,hh;if(sd==0){x=i*A;y=0;w=A;hh=B}else if(sd==1){x=12*A;y=i*A;w=B;hh=A}else if(sd==2){x=B+(11-i)*A;y=12*A;w=A;hh=B}else{x=0;y=B+(11-i)*A;w=B;hh=A}
+  h+=`<i class="ws${k==n-1&&wall.length%2?' one':''}" style="left:calc(var(--u)*${(x+O).toFixed(2)});top:calc(var(--u)*${(y+O).toFixed(2)});width:calc(var(--u)*${w});height:calc(var(--u)*${hh})"></i>`}$('ctr').innerHTML=h}
+function fly(t,fe,te,ms,w){return new Promise(res=>{const a=fe.getBoundingClientRect(),b=te.getBoundingClientRect?te.getBoundingClientRect():te,e=document.createElement('div');
+ e.style.cssText='position:fixed;left:0;top:0;z-index:9;pointer-events:none';e.innerHTML=t==null?`<i class="bki" style="width:${w}px;height:${w*1.4}px"></i>`:th(t,w);document.body.appendChild(e);
+ const ax=a.left+a.width/2-w/2,ay=a.top+a.height/2-w*.7,bx=b.left+b.width/2-w/2,by=b.top+b.height/2-w*.7;
+ const an=e.animate([{transform:`translate(${ax}px,${ay}px) scale(1.3) rotate(-14deg)`},{transform:`translate(${bx}px,${by}px) scale(1) rotate(${(Math.random()*8-4).toFixed(1)}deg)`}],{duration:ms,easing:'cubic-bezier(.2,.8,.3,1)',fill:'forwards'});
+ an.onfinish=()=>{e.remove();res()};an.oncancel=()=>{e.remove();res()}})}
+function tip(h){$('tip').innerHTML=h}
+function R(){
+ $('wall').textContent='Bài còn: '+wall.length;
+ $('opps').innerHTML=[1,2,3].map(p=>`<div class="o ${turn==p&&!over?'on':''}"><b>${NAMES[p]}</b> · ${WN[p]}<br>${hands[p].length} quân · 🌸${flw[p].length}<div>${melds[p].map(mh).join('')}</div></div>`).join('');
+ $('pool').innerHTML=pool.map((d,i)=>d.x?'':`<span class="pp p${d.p}${i==lastD?' last':''}">${th(d.t,20)}</span>`).join('');
+ RT();$('mm').innerHTML=(flw[0].length?`<span class="mg">${flw[0].map(t=>th(t,17)).join('')}</span>`:'')+melds[0].map(mh).join('');
+ const n=hands[0].length;
+ $('hand').innerHTML=hands[0].map((t,i)=>`<div class="hb${sel===i?' sel':''}${hintIdx===i?' hint':''}${drawn!=null&&i==n-1&&phase=='discard'?' nw':''}" onclick="tap(${i})">${th(t)}</div>`).join('');
+ let a='';
+ if(phase=='claim'){if(claim.win)a+=`<button onclick="doClaim('win')">Ù!</button>`;if(claim.pung)a+=`<button onclick="doClaim('pung')">Pung ${nm(claim.t)}</button>`;
+  claim.chows.forEach((c,i)=>a+=`<button onclick="doClaim('chow',${i})">Chow ${c.map(x=>x%9+1).join('-')}</button>`);a+=`<button class="g" onclick="doClaim('pass')">Bỏ qua</button>`}
+ else if(phase=='discard'&&drawn!=null&&canWin(0))a=`<button onclick="finish(0,'Tự mô!',null,true)">Ù! (tự mô)</button>`;
+ $('acts').innerHTML=a}
+function newGame(){const w=[];for(let t=0;t<34;t++)for(let k=0;k<4;k++)w.push(t);for(let t=34;t<42;t++)w.push(t);
+ for(let i=w.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[w[i],w[j]]=[w[j],w[i]]}
+ wall=w;flw=[[],[],[],[]];hands=[0,1,2,3].map(()=>wall.splice(-13));for(let p=0;p<4;p++){let h=hands[p];while(h.some(t=>t>=34)){const f=h.filter(t=>t>=34);flw[p].push(...f);h=h.filter(t=>t<34);for(let k=0;k<f.length;k++)h.push(wall.shift())}hands[p]=h.sort((a,b)=>a-b)}melds=[[],[],[],[]];pool=[];turn=0;over=false;claim=null;drawn=null;sel=hintIdx=lastD=null;
+ $('ov').style.display='none';phase='fly';R();turnStart()}
+function turnStart(){if(over)return;phase='fly';const p=turn,hr=$('hand').getBoundingClientRect(),s=$('ctr').lastElementChild;if(s&&s.classList.contains('ws'))s.style.visibility='hidden';fly(null,s||$('ctr'),p==0?{left:hr.right-24,top:hr.top,width:24,height:34}:$('b'+p),320,p==0?(innerWidth-16)/14-2:(innerWidth-16)*.05).then(turnStart2)}
+function turnStart2(){if(over)return;if(!wall.length)return finish(null);
+ const p=turn;drawn=wall.pop();while(drawn>=34){flw[p].push(drawn);if(!wall.length)return finish(null);drawn=wall.shift()}hands[p].push(drawn);
+ if(p==0){phase='discard';sel=hintIdx=null;tip('');R()}
+ else{phase='bot';tip('');R();setTimeout(()=>{if(over)return;if(canWin(p)&&Math.random()<DF[DIF].win)return finish(p,null,null,true);
+  const c=counts(hands[p]);let b=0,bv=1e9;hands[p].forEach((t,i)=>{const d=DF[DIF],v=val(c,t)+Math.random()*d.noise+(d.safe?(canWin(0,t)?30:counts(hands[0])[t]>=2?3:0):0);if(v<bv){bv=v;b=i}});discard(p,b)},700)}}
+function discard(p,i){phase='fly';const t=hands[p][i],src=p==0?$('hand').children[i]:$('b'+p);if(p==0)src.style.opacity=0;fly(t,src,$('dz'+p),380,(innerWidth-16)*.058).then(()=>discard2(p,i))}
+function discard2(p,i){const t=hands[p].splice(i,1)[0];hands[p].sort((a,b)=>a-b);drawn=null;pool.push({t,p});lastD=pool.length-1;sel=hintIdx=null;tip('');
+ if(p!=0){const c=counts(hands[0]),cl={t,p,win:canWin(0,t),pung:c[t]>=2,chows:[]};
+  if(p==3&&t<27){const n=t%9;[[-2,-1],[-1,1],[1,2]].forEach(([a,b])=>{if(n+a>=0&&n+b<=8&&c[t+a]&&c[t+b])cl.chows.push([t+a,t,t+b].sort((x,y)=>x-y))})}
+  if(cl.win||cl.pung||cl.chows.length){claim=cl;phase='claim';
+   tip('');claim.help=(`<b>${NAMES[p]}</b> vừa bỏ <b>${nm(t)}</b>. Bạn có thể ăn:<br>${cl.win?'• <b>Ù</b>: quân này giúp bạn đủ bài.<br>':''}${cl.pung?'• <b>Pung</b>: ghép với 2 quân giống trong tay thành bộ ba, rồi phải bỏ 1 quân.<br>':''}${cl.chows.length?'• <b>Chow</b>: ghép thành sảnh 3 quân liên tiếp (chỉ ăn được từ người ngay trước bạn).':''}`);return R()}}
+ after(p,t)}
+function after(p,t){for(const q of[1,2,3])if(q!=p&&canWin(q,t)&&Math.random()<DF[DIF].win)return finish(q,'ù bài '+NAMES[p]+' vừa bỏ',t);
+ turn=(p+1)%4;R();setTimeout(turnStart,500)}
+function tap(i){if(phase!='discard')return;if(sel===i)discard(0,i);else{sel=i;tip('');R()}}
+function doClaim(k,ci){const cl=claim,t=cl.t;claim=null;
+ if(k=='win')return finish(0,'Ù bài của '+NAMES[cl.p],t);if(k=='pass')return after(cl.p,t);
+ const rm=x=>hands[0].splice(hands[0].indexOf(x),1);pool[lastD].x=1;
+ if(k=='pung'){rm(t);rm(t);melds[0].push({k:'pung',t})}else{const ch=cl.chows[ci];ch.forEach(x=>x!=t&&rm(x));melds[0].push({k:'chow',t:ch})}
+ turn=0;phase='discard';drawn=null;sel=hintIdx=null;tip('');R()}
+function hint(){if(phase=='claim')return tip(claim.help);if(phase!='discard')return tip('Gợi ý dùng được khi tới lượt bạn.');
+ if(canWin(0))return tip('Bài bạn đã ù, bấm nút <b>Ù</b>!');
+ const c=counts(hands[0]);let b=0,bv=1e9;hands[0].forEach((t,i)=>{const v=val(c,t);if(v<bv){bv=v;b=i}});
+ const t=hands[0][b];hintIdx=b;
+ tip(`💡 Nên bỏ <b>${nm(t)}</b>: `+(c[t]==1&&!nb(c,t)?'quân này lẻ loi, không có đôi và không nối được thành sảnh với quân nào, nên khó thành bộ.':'đây là quân ít giá trị nhất trong bài bạn. Hãy giữ các đôi và các quân liền kề nhau.'));R()}
+function finish(w,msg,tile,self){over=true;phase='over';R();let h;
+ if(w===null)h='<h2>Ván hòa</h2><p>Hết bài trong tường mà chưa ai ù.</p>';
+ else{const c=counts(hands[w]);if(tile!=null)c[tile]++;const it=faan(w,c,self),tot=it.reduce((s,x)=>s+x[1],0),hs=hands[w].slice();if(tile!=null)hs.push(tile);hs.sort((a,b)=>a-b);
+  h=`<h2>${w==0?'🎉 Bạn thắng!':NAMES[w]+' thắng'}</h2><p>${msg||'Tự mô'}</p><div style="display:flex;flex-wrap:wrap;gap:2px">${hs.map(t=>th(t,22)).join('')}</div><div>${melds[w].map(mh).join('')}</div>
+  <p><b>Tính phiên (faan):</b></p>${it.length?it.map(x=>`<p>• ${x[0]}: +${x[1]}</p>`).join(''):'<p>• Gà hồ (không có phiên đặc biệt): 0</p>'}<p><b>Tổng: ${tot} phiên</b></p>`}
+ h+='<div class="nav"><button class="g" onclick="book(0)">📖 Sách</button><button onclick="newGame()">Ván mới</button></div>';window.RES=h;$('ovb').innerHTML=h;$('ov').style.display='flex'}
+const TUT=[
+['Mục tiêu','Mỗi người có <b>13 quân</b>. Lượt mình bốc thêm 1 (thành 14) rồi bỏ 1. Ai ghép được <b>4 bộ + 1 đôi</b> trước thì <b>ù</b> (thắng).<br>Đôi = 2 quân giống hệt nhau.'],
+['Các quân bài','Có 144 quân: 3 chất <b>Vạn (萬), Tròn (筒), Sách (條)</b> mỗi chất số 1–9, và <b>chữ</b>: gió Đông Nam Tây Bắc, rồng Trung (中), Phát (發), Bạch (白). Mỗi loại có 4 quân. Thêm <b>8 quân Hoa/Mùa</b> (Mai Lan Cúc Trúc, Xuân Hạ Thu Đông) không dùng để ghép bộ: ai bốc trúng thì lật ra và bốc bù 1 quân. Hoa trùng số chỗ ngồi (Đông=1, Nam=2, Tây=3, Bắc=4) được +1 phiên.'],
+['Thế nào là một bộ','<b>Chow</b>: sảnh 3 quân liên tiếp cùng chất, ví dụ 3-4-5 Vạn. Quân chữ không làm sảnh.<br><b>Pung</b>: 3 quân giống hệt, ví dụ 3 quân Trung.<br><i>Kong (4 quân giống) bản này chưa có.</i>'],
+['Một lượt chơi','Bốc 1 quân từ <b>tường bài</b> (hình vuông xanh ở giữa bàn), nhìn bài rồi bỏ 1 quân ra trước mặt mình. Bấm 1 quân để chọn, bấm lần nữa để bỏ. Vòng chơi đi ngược chiều kim đồng hồ: Bạn (dưới) → Bot Nam (phải) → Bot Tây (trên) → Bot Bắc (trái). Bài mỗi người bỏ nằm ngay trước mặt họ.'],
+['Ăn bài người khác','Khi ai đó bỏ quân, bạn có thể ăn nó:<br>• <b>Pung</b>: nếu bạn có 2 quân giống, ăn từ bất kỳ ai.<br>• <b>Chow</b>: chỉ ăn từ người ngay trước bạn (Bot Bắc, bên trái).<br>• <b>Ù</b>: nếu quân đó giúp bạn đủ bài, ăn từ bất kỳ ai.<br>Ăn xong phải <b>lật bộ ra</b> cho mọi người thấy và bỏ 1 quân.'],
+['Ù và tính phiên','Ù bằng cách tự bốc (<b>tự mô</b>) hoặc ù bài người khác bỏ. Điểm gọi là <b>phiên (faan)</b>. Bản này tính: toàn bộ ba (3), một chất (6), một chất + chữ (3), Pung rồng (1 mỗi loại), Pung gió chỗ ngồi/gió vòng (1), tự mô (1). Luật thật thường cần tối thiểu 3 phiên để ù, bản học này cho ù mọi bài để bạn dễ tập.'],
+['Mẹo cho người mới','• Giữ các <b>đôi</b> và các quân <b>liền kề</b> cùng chất.<br>• Bỏ sớm quân chữ lẻ và quân lẻ loi.<br>• Bí thì bấm <b>💡 Gợi ý</b>, nó chỉ ra quân nên bỏ và giải thích vì sao.<br>Sẵn sàng chưa? Vào chơi thôi!']];
+const SN=['Vạn','Tròn','Sách'],TB=['萬','筒','條','字','花','📋'],SUIT='Số 1–9. Ghép được <b>Sảnh</b> (3 số liền kề), <b>Pung</b> (3 quân giống) hoặc <b>Đôi</b>. Bài chỉ 1 chất = <b>+6 phiên</b>, 1 chất + chữ = <b>+3</b>, toàn Pung = <b>+3</b>.';
+const PG=[{t:'Quân Vạn 萬',n:SUIT},{t:'Quân Tròn 筒',n:SUIT},{t:'Quân Sách 條',n:SUIT},{t:'Quân chữ: Gió & Rồng',n:'Không làm sảnh, chỉ Pung hoặc Đôi. Bài toàn chữ = <b>+10 phiên</b>, toàn Pung = <b>+3</b>.'},{t:'Hoa & Mùa',n:'Mỗi loại 1 quân, không ghép bộ. Đủ 4 Hoa hoặc 4 Mùa = <b>+2 phiên</b>.'}];
+function tinfo(t){const T=x=>th(x,19),w=(a,b)=>`<div class="cb"><span class="tl">${a}</span><span>${b}</span></div>`;let r='';
+ if(t>=34){const k=t-34;return `<div class="cb">Không ghép bộ. Ai bốc trúng thì lật ra và bốc bù 1 quân. Hợp chỗ ngồi <b>${WN[k&3]}</b>: <b>+1 phiên</b> cho người ngồi hướng đó${k&3?'':' (là bạn)'}.</div>`}
+ if(t<27){const n=t%9,b=t-n,s=SN[b/9|0];let c=0;for(const o of[-2,-1,0]){const m=[n+o,n+o+1,n+o+2];if(m[0]<0||m[2]>8)continue;c++;r+=w(m.map(x=>T(b+x)).join(''),`<b>Sảnh ${m.map(x=>x+1).join('-')} ${s}</b>`)}
+  r=`<div class="cb">Nằm được trong <b>${c} sảnh</b>${c==1?' (quân đầu/cuối nên khó ghép hơn)':''}:</div>`+r}
+ else r='<div class="cb">Quân chữ <b>không làm sảnh</b>, chỉ Pung hoặc Đôi:</div>';
+ r+=w(T(t)+T(t)+T(t),'<b>Pung</b>: 3 quân giống nhau')+w(T(t)+T(t),'<b>Đôi mắt</b>: cặp cuối của bài');
+ if(t>=31)r+='<div class="cb">Pung = <b>+1 phiên</b>.</div>';
+ else if(t==27)r+='<div class="cb">Pung Gió Đông = <b>+1</b> (gió vòng), bạn ngồi Đông nên được thêm <b>+1</b>.</div>';
+ else if(t>27)r+=`<div class="cb">Pung = <b>+1 phiên</b> chỉ cho người ngồi hướng ${WN[t-27]}. Bạn ngồi Đông nên không được.</div>`;
+ return r}
+function book(p){const L=PG.length;let h=`<div class="tabs">${TB.map((x,i)=>`<button class="${i==p?'':'g'}" onclick="book(${i})">${x}</button>`).join('')}<button onclick="exitBook()" style="flex:none;padding:6px 10px;font-size:13px">✕ Thoát</button></div>`;
+ if(p<L){const g=PG[p],ts=p<3?[...Array(9)].map((_,i)=>p*9+i):p==3?[27,28,29,30,31,32,33]:[34,35,36,37,38,39,40,41];
+  h+=`<h2>📖 ${g.t}</h2><p class="mu">${g.n}</p>`+ts.map(t=>`<div class="bt"><div class="cb"><span class="tl">${th(t,28)}</span><b style="font-size:15px">${nm(t)}</b><span class="mu">${t<34?'· 4 quân':'· 1 quân'}</span></div>${tinfo(t)}</div>`).join('')}
+ else h+='<h2>📋 Hướng dẫn chơi</h2>'+TUT.map(([a,b],i)=>`<p><b>${i+1}. ${a}</b><br>${b}</p>`).join('');
+ h+=`<div class="nav"><button class="g" onclick="${p?'book('+(p-1)+')':'closeOv()'}">${p?'Quay lại':'Đóng'}</button><button onclick="${p<L?'book('+(p+1)+')':'closeOv()'}">${p<L?'Tiếp':'Chơi!'}</button></div>`;
+ $('ovb').innerHTML=h;$('ovb').scrollTop=0;$('ov').style.display='flex'}
+function exitBook(){if(over&&window.RES)$('ovb').innerHTML=window.RES;else $('ov').style.display='none'}
+function closeOv(){if(!over)$('ov').style.display='none';else newGame()}
+let DIF=1;const DF=[{n:'Dễ',d:'Máy đánh lung tung, hay bỏ lỡ cơ hội ù. Hợp người mới.',noise:7,win:.6,safe:0},{n:'Vừa',d:'Máy chơi bình thường.',noise:.5,win:1,safe:0},{n:'Khó',d:'Máy giữ bài chắc và tránh bỏ quân bạn đang chờ.',noise:0,win:1,safe:1}];
+function pickDF(i){DIF=i;$('l2').innerHTML='<h2>Chọn độ khó</h2>'+DF.map((d,k)=>`<button class="df${k==i?' on':''}" onclick="pickDF(${k})"><b>${['🌱','⚔️','🔥'][k]} ${d.n}</b><small>${d.d}</small></button>`).join('')+'<button style="width:100%;margin-top:10px;padding:13px;font-size:16px" onclick="startGame()">Bắt đầu</button>'}
+function showLd(first){$('ld').className='';$('l1').style.display=first?'block':'none';$('l2').style.display=first?'none':'block';pickDF(DIF);if(first)setTimeout(()=>{$('l1').style.display='none';$('l2').style.display='block'},2000)}
+function startGame(){$('ld').className='out';newGame()}
+$('lt').innerHTML=[31,32,33,27].map((t,i)=>`<div style="--i:${i}">${th(t,'46px')}</div>`).join('');
+showLd(true);
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
