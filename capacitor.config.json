@@ -1,0 +1,7 @@
+{
+  "appId": "com.tenban.matchuoc",
+  "appName": "Mạt chược HK",
+  "webDir": "www",
+  "backgroundColor": "#0f3b2e",
+  "android": { "allowMixedContent": false }
+}
